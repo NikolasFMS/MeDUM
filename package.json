@@ -1,0 +1,15 @@
+{
+  "name": "medium-mansion-helper",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Помощник для настольной игры «Медиум»",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js",
+    "build": "node --check server.js && node --check app.js && node --check data.js && node --check secrets-data.js && node --check dictionaries-data.js && node --check sw.js",
+    "lint": "node --check server.js && node --check app.js && node --check data.js && node --check secrets-data.js && node --check dictionaries-data.js && node --check sw.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}
