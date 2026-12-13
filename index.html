@@ -1,13 +1,12 @@
 <!doctype html>
-<html lang="ru" data-theme="dark" data-style="atmospheric" data-font="sans" data-font-size="md">
+<html lang="ru" data-theme="dark" data-style="atmospheric" data-font="rounded" data-font-size="md" data-edition="mansion">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>Медиум</title>
-    <meta
-      name="description"
-      content="Помощник для настольной игры «Медиум»"
-    />
+    <meta name="description" content="Помощник для настольной игры «Медиум»" />
+    <meta property="og:title" content="Медиум" />
+    <meta property="og:description" content="Помощник для настольной игры «Медиум»" />
     <meta name="theme-color" content="#09090b" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -39,18 +38,23 @@
           var font = localStorage.getItem('medium_mansion_vanilla_font_family_v1');
           var size = localStorage.getItem('medium_mansion_vanilla_font_size_v1');
           var lang = localStorage.getItem('medium_mansion_vanilla_lang_v1');
+          var setupRaw = localStorage.getItem('medium_mansion_vanilla_setup_prefs_v2');
           if (theme === 'light' || theme === 'dark') d.dataset.theme = theme;
           if (style === 'atmospheric' || style === 'minimalist' || style === 'classic') d.dataset.style = style;
           if (font === 'sans' || font === 'system' || font === 'rounded' || font === 'serif') d.dataset.font = font;
           if (size === 'sm' || size === 'md' || size === 'lg' || size === 'xl') d.dataset.fontSize = size;
           if (lang === 'ru' || lang === 'en') d.lang = lang;
+          if (setupRaw) {
+            var sp = JSON.parse(setupRaw);
+            if (sp && sp.version === 'secrets') d.dataset.edition = 'secrets';
+          }
           var bg =
             d.dataset.theme === 'light'
               ? d.dataset.style === 'minimalist'
                 ? '#f8fafc'
                 : d.dataset.style === 'classic'
                 ? '#f6eedf'
-                : '#fffbeb'
+                : '#faf6ee'
               : d.dataset.style === 'classic'
               ? '#14110f'
               : '#09090b';
@@ -60,14 +64,50 @@
         } catch (e) {}
       })();
     </script>
-    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./css/tokens.css" />
+    <link rel="stylesheet" href="./css/layout.css" />
+    <link rel="stylesheet" href="./css/animations.css" />
   </head>
   <body>
     <div id="app"></div>
     <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+    <!-- Game Data Packs -->
     <script src="./data.js" defer></script>
     <script src="./secrets-data.js" defer></script>
     <script src="./dictionaries-data.js" defer></script>
-    <script src="./app.js" defer></script>
+
+    <!-- Core Modules -->
+    <script src="./js/core/storage.js" defer></script>
+    <script src="./js/core/icons.js" defer></script>
+    <script src="./js/core/audio.js" defer></script>
+    <script src="./js/core/registry.js" defer></script>
+
+    <!-- Pluggable Mechanics -->
+    <script src="./js/mechanics/telegrams.js" defer></script>
+    <script src="./js/mechanics/wing-curses.js" defer></script>
+    <script src="./js/mechanics/room-traits.js" defer></script>
+    <script src="./js/mechanics/risk-actions.js" defer></script>
+
+    <!-- Registered Game Editions -->
+    <script src="./js/editions/mansion.js" defer></script>
+    <script src="./js/editions/secrets.js" defer></script>
+
+    <!-- State, Engine & Isolated PWA -->
+    <script src="./js/core/state.js" defer></script>
+    <script src="./js/core/engine.js" defer></script>
+    <script src="./js/core/pwa.js" defer></script>
+
+    <!-- Single-Screen UI Views & Bottom Sheets -->
+    <script src="./js/ui/screen-setup.js" defer></script>
+    <script src="./js/ui/screen-board.js" defer></script>
+    <script src="./js/ui/screen-vision.js" defer></script>
+    <script src="./js/ui/screen-hunt.js" defer></script>
+    <script src="./js/ui/screen-respite.js" defer></script>
+    <script src="./js/ui/sheets.js" defer></script>
+    <script src="./js/ui/renderer.js" defer></script>
+
+    <!-- Bootstrap -->
+    <script src="./js/main.js" defer></script>
   </body>
 </html>

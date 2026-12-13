@@ -1,0 +1,111 @@
+/* ==========================================================================
+   Motion & Game Juice Animations (GPU-Composited, Reduced-Motion Safe)
+   ========================================================================== */
+
+@keyframes screenEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.anim-screen-enter {
+  animation: screenEnter 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes sheetSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes overlayFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.sheet-overlay {
+  animation: overlayFade 0.16s ease-out both;
+}
+
+.sheet-panel {
+  animation: sheetSlideUp 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes cardFlipIn {
+  0% {
+    opacity: 0;
+    transform: rotateY(-78deg) scale(0.92);
+  }
+  65% {
+    opacity: 1;
+    transform: rotateY(8deg) scale(1.02);
+  }
+  100% {
+    opacity: 1;
+    transform: rotateY(0deg) scale(1);
+  }
+}
+
+.anim-flip-in {
+  animation: cardFlipIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes sealStamp {
+  0% {
+    opacity: 0;
+    transform: scale(1.26);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.anim-seal-stamp {
+  animation: sealStamp 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes breachShake {
+  0%, 100% { transform: translateX(0); }
+  18% { transform: translateX(-6px); }
+  36% { transform: translateX(6px); }
+  54% { transform: translateX(-4px); }
+  72% { transform: translateX(3px); }
+}
+
+.anim-breach-shake {
+  animation: breachShake 0.36s ease-in-out both;
+}
+
+@keyframes timerPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.62; }
+}
+
+.timer-digits.low {
+  animation: timerPulse 1s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

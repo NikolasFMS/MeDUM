@@ -31,7 +31,12 @@ app.use(
       if (filePath.endsWith('.webmanifest')) {
         res.setHeader('Content-Type', 'application/manifest+json; charset=utf-8');
       }
-      if (filePath.endsWith('sw.js')) {
+      if (
+        filePath.endsWith('sw.js') ||
+        filePath.endsWith('.js') ||
+        filePath.endsWith('.css') ||
+        filePath.endsWith('.html')
+      ) {
         res.setHeader('Cache-Control', 'no-cache');
       }
     },

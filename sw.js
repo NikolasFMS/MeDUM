@@ -1,30 +1,52 @@
-// Isolated Service Worker for Medium: Abandoned Mansion (Vanilla HTML5/JS)
+// Isolated Service Worker for Medium (Vanilla HTML5/JS, Zero-Bundler)
 // Strictly scoped to this app's directory and cache prefix so sibling GitHub Pages apps are never affected.
 
 const CACHE_PREFIX = 'medium-mansion-vanilla-';
-const APP_CACHE = CACHE_PREFIX + 'v6';
+const APP_CACHE = CACHE_PREFIX + 'v9';
 const FONT_CACHE = CACHE_PREFIX + 'fonts-v1';
 
 const PRECACHE_ASSETS = [
   './',
   './index.html',
-  './styles.css',
-  './data.js',
-  './secrets-data.js',
-  './dictionaries-data.js',
-  './app.js',
   './manifest.webmanifest',
   './icon.svg',
   './apple-touch-icon.png',
   './pwa-192x192.png',
   './pwa-512x512.png',
   './pwa-maskable-512x512.png',
+  './css/tokens.css',
+  './css/layout.css',
+  './css/animations.css',
+  './data.js',
+  './secrets-data.js',
+  './dictionaries-data.js',
+  './js/core/storage.js',
+  './js/core/icons.js',
+  './js/core/audio.js',
+  './js/core/registry.js',
+  './js/core/state.js',
+  './js/core/engine.js',
+  './js/core/pwa.js',
+  './js/mechanics/telegrams.js',
+  './js/mechanics/wing-curses.js',
+  './js/mechanics/room-traits.js',
+  './js/mechanics/risk-actions.js',
+  './js/editions/mansion.js',
+  './js/editions/secrets.js',
+  './js/ui/screen-setup.js',
+  './js/ui/screen-board.js',
+  './js/ui/screen-vision.js',
+  './js/ui/screen-hunt.js',
+  './js/ui/screen-respite.js',
+  './js/ui/sheets.js',
+  './js/ui/renderer.js',
+  './js/main.js',
 ];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(APP_CACHE).then((cache) =>
-      Promise.all(
+      Promise.allSettled(
         PRECACHE_ASSETS.map((asset) =>
           cache.add(new Request(asset, { cache: 'reload' }))
         )
@@ -32,6 +54,12 @@ self.addEventListener('install', (event) => {
     )
   );
   self.skipWaiting();
+});
+
+self.addEventListener('message', (event) => {
+  if (event.data && event.data.type === 'SKIP_WAITING') {
+    self.skipWaiting();
+  }
 });
 
 self.addEventListener('activate', (event) => {
@@ -127,7 +155,25 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Same-scope static assets: Cache-first with background refresh
+  // Same-scope JS & CSS: Network-first with offline cache fallback so updates never serve mixed JS versions
+  const isCodeAsset = url.pathname.endsWith('.js') || url.pathname.endsWith('.css');
+  if (isCodeAsset) {
+    event.respondWith(
+      caches.open(APP_CACHE).then((cache) =>
+        fetch(request)
+          .then((response) => {
+            if (response && response.ok) {
+              cache.put(request, response.clone()).catch(() => {});
+            }
+            return response;
+          })
+          .catch(() => cache.match(request, { ignoreSearch: true }))
+      )
+    );
+    return;
+  }
+
+  // Other same-scope static assets (icons, manifest): Cache-first with background refresh
   event.respondWith(
     caches.open(APP_CACHE).then((cache) =>
       cache.match(request, { ignoreSearch: true }).then((cached) => {

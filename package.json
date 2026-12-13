@@ -6,8 +6,8 @@
   "scripts": {
     "dev": "node server.js",
     "start": "node server.js",
-    "build": "node --check server.js && node --check app.js && node --check data.js && node --check secrets-data.js && node --check dictionaries-data.js && node --check sw.js",
-    "lint": "node --check server.js && node --check app.js && node --check data.js && node --check secrets-data.js && node --check dictionaries-data.js && node --check sw.js"
+    "build": "node -e \"const fs=require('fs'),cp=require('child_process');const walk=d=>fs.readdirSync(d,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(d+'/'+e.name):e.name.endsWith('.js')?[d+'/'+e.name]:[]);['server.js','data.js','secrets-data.js','dictionaries-data.js','sw.js',...walk('js')].forEach(f=>cp.execFileSync(process.execPath,['--check',f],{stdio:'inherit'}));\"",
+    "lint": "node -e \"const fs=require('fs'),cp=require('child_process');const walk=d=>fs.readdirSync(d,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(d+'/'+e.name):e.name.endsWith('.js')?[d+'/'+e.name]:[]);['server.js','data.js','secrets-data.js','dictionaries-data.js','sw.js',...walk('js')].forEach(f=>cp.execFileSync(process.execPath,['--check',f],{stdio:'inherit'}));\""
   },
   "dependencies": {
     "express": "^4.21.2"

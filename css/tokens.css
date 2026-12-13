@@ -1,0 +1,247 @@
+/* ==========================================================================
+   Design Tokens — Themes, UI Styles, Typography, Edition Accents & iOS Safe Area
+   Zero-dependency Vanilla CSS3
+   ========================================================================== */
+
+:root {
+  --font-heading: 'Manrope', 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif;
+  --font-body: 'Manrope', 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+  --header-height: 3.35rem;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+
+  --radius-panel: 1.25rem;
+  --radius-card: 0.85rem;
+  --radius-btn: 0.85rem;
+  --radius-chip: 0.65rem;
+
+  /* Dark Atmospheric defaults (Mansion: Candlelit Obsidian & Amber Gold) */
+  --bg-app: #09090b;
+  --bg-app-image:
+    radial-gradient(ellipse 85% 45% at 50% -8%, rgba(180, 83, 9, 0.22), transparent 68%),
+    radial-gradient(ellipse 65% 40% at 85% 100%, rgba(107, 33, 168, 0.1), transparent 65%);
+  --bg-header: rgba(12, 10, 9, 0.84);
+  --bg-panel: rgba(20, 19, 22, 0.92);
+  --bg-sheet: #131215;
+  --bg-card: rgba(24, 22, 24, 0.9);
+  --bg-card-hover: rgba(34, 31, 33, 0.96);
+  --bg-muted: rgba(32, 29, 28, 0.72);
+  --bg-accent-soft: rgba(180, 83, 9, 0.22);
+  --bg-purple-soft: rgba(107, 33, 168, 0.26);
+  --bg-emerald-soft: rgba(6, 95, 70, 0.28);
+  --bg-red-soft: rgba(153, 27, 27, 0.28);
+  --bg-sky-soft: rgba(7, 89, 133, 0.28);
+
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-panel: rgba(217, 119, 6, 0.28);
+  --border-card: rgba(255, 255, 255, 0.11);
+  --border-accent: rgba(245, 158, 11, 0.72);
+  --border-purple: rgba(168, 85, 247, 0.65);
+  --border-emerald: rgba(16, 185, 129, 0.7);
+  --border-red: rgba(239, 68, 68, 0.68);
+  --border-sky: rgba(56, 189, 248, 0.65);
+
+  --text-main: #f5f5f4;
+  --text-heading: #fef3c7;
+  --text-muted: #a19b96;
+  --text-accent: #fbbf24;
+  --text-purple: #d8b4fe;
+  --text-emerald: #6ee7b7;
+  --text-red: #fca5a5;
+  --text-sky: #7dd3fc;
+
+  --accent-solid: #d97706;
+  --accent-glow: rgba(245, 158, 11, 0.28);
+
+  --btn-primary-bg: linear-gradient(135deg, #b45309 0%, #d97706 100%);
+  --btn-primary-hover: linear-gradient(135deg, #c25e0a 0%, #f59e0b 100%);
+  --btn-primary-text: #ffffff;
+  --btn-primary-border: rgba(251, 191, 36, 0.38);
+
+  --btn-purple-bg: linear-gradient(135deg, #6d28d9 0%, #9333ea 100%);
+  --btn-purple-text: #ffffff;
+  --btn-purple-border: rgba(192, 132, 252, 0.45);
+
+  --btn-emerald-bg: linear-gradient(135deg, #047857 0%, #059669 100%);
+  --btn-red-bg: linear-gradient(135deg, #991b1b 0%, #dc2626 100%);
+
+  --btn-sec-bg: rgba(39, 36, 35, 0.92);
+  --btn-sec-hover: rgba(56, 52, 50, 0.96);
+  --btn-sec-text: #e7e5e4;
+  --btn-sec-border: rgba(255, 255, 255, 0.11);
+
+  --shadow-panel: 0 18px 40px rgba(0, 0, 0, 0.46);
+  --shadow-card: 0 4px 12px rgba(0, 0, 0, 0.24);
+  --shadow-sheet: 0 -16px 48px rgba(0, 0, 0, 0.62);
+}
+
+/* Edition Accent — Secrets of the Soviets (Crimson & Soviet Dossier Gold) */
+html[data-edition='secrets'] {
+  --bg-app-image:
+    radial-gradient(ellipse 85% 42% at 50% -10%, rgba(185, 28, 28, 0.24), transparent 68%),
+    radial-gradient(ellipse 60% 35% at 85% 100%, rgba(180, 83, 9, 0.14), transparent 65%);
+  --border-panel: rgba(220, 38, 38, 0.32);
+  --accent-solid: #dc2626;
+  --accent-glow: rgba(239, 68, 68, 0.28);
+  --btn-primary-bg: linear-gradient(135deg, #991b1b 0%, #dc2626 100%);
+  --btn-primary-hover: linear-gradient(135deg, #b91c1c 0%, #ef4444 100%);
+  --btn-primary-border: rgba(252, 165, 165, 0.35);
+}
+
+/* Font family choices */
+html[data-font='sans'] {
+  --font-heading: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, sans-serif;
+}
+html[data-font='system'] {
+  --font-heading: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-body: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+html[data-font='rounded'] {
+  --font-heading: 'Manrope', 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif;
+  --font-body: 'Manrope', 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, sans-serif;
+}
+html[data-font='serif'] {
+  --font-heading: 'Lora', Georgia, 'Times New Roman', serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Root font-size scaling */
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+}
+html[data-font-size='sm'] { font-size: 14.5px; }
+html[data-font-size='md'] { font-size: 16px; }
+html[data-font-size='lg'] { font-size: 17.5px; }
+html[data-font-size='xl'] { font-size: 19px; }
+
+/* Light Theme */
+html[data-theme='light'] {
+  --bg-app: #faf6ee;
+  --bg-app-image: radial-gradient(ellipse 85% 48% at 50% -8%, rgba(245, 158, 11, 0.16), transparent 66%);
+  --bg-header: rgba(250, 246, 238, 0.9);
+  --bg-panel: rgba(255, 255, 255, 0.95);
+  --bg-sheet: #ffffff;
+  --bg-card: #ffffff;
+  --bg-card-hover: #fef7e6;
+  --bg-muted: #f2ede3;
+  --bg-accent-soft: #fef3c7;
+  --bg-purple-soft: #f3e8ff;
+  --bg-emerald-soft: #ecfdf5;
+  --bg-red-soft: #fef2f2;
+  --bg-sky-soft: #f0f9ff;
+
+  --border-subtle: rgba(28, 25, 23, 0.08);
+  --border-panel: rgba(180, 83, 9, 0.25);
+  --border-card: rgba(28, 25, 23, 0.14);
+  --border-accent: #d97706;
+  --border-purple: #9333ea;
+  --border-emerald: #059669;
+  --border-red: #dc2626;
+  --border-sky: #0284c7;
+
+  --text-main: #1c1917;
+  --text-heading: #1c1917;
+  --text-muted: #625b55;
+  --text-accent: #b45309;
+  --text-purple: #6b21a8;
+  --text-emerald: #047857;
+  --text-red: #b91c1c;
+  --text-sky: #0369a1;
+
+  --btn-sec-bg: #ede7dc;
+  --btn-sec-hover: #e2d9ca;
+  --btn-sec-text: #1c1917;
+  --btn-sec-border: rgba(28, 25, 23, 0.13);
+
+  --shadow-panel: 0 12px 32px rgba(28, 25, 23, 0.09);
+  --shadow-card: 0 2px 8px rgba(28, 25, 23, 0.06);
+  --shadow-sheet: 0 -12px 40px rgba(28, 25, 23, 0.16);
+}
+
+html[data-theme='light'][data-edition='secrets'] {
+  --bg-app-image: radial-gradient(ellipse 85% 48% at 50% -8%, rgba(220, 38, 38, 0.12), transparent 66%);
+  --border-panel: rgba(185, 28, 28, 0.24);
+  --text-accent: #b91c1c;
+}
+
+/* Minimalist UI Style */
+html[data-style='minimalist'] {
+  --radius-panel: 0.9rem;
+  --radius-card: 0.6rem;
+  --radius-btn: 0.65rem;
+  --bg-app-image: none;
+  --shadow-panel: 0 2px 10px rgba(0, 0, 0, 0.12);
+  --shadow-card: none;
+}
+html[data-style='minimalist'][data-theme='dark'] {
+  --bg-app: #09090b;
+  --bg-header: rgba(9, 9, 11, 0.94);
+  --bg-panel: #141417;
+  --bg-sheet: #141417;
+  --bg-card: #18181b;
+  --bg-card-hover: #232328;
+  --border-panel: #27272a;
+  --border-card: #2d2d32;
+}
+html[data-style='minimalist'][data-theme='light'] {
+  --bg-app: #f8fafc;
+  --bg-header: rgba(248, 250, 252, 0.94);
+  --bg-panel: #ffffff;
+  --bg-sheet: #ffffff;
+  --bg-card: #ffffff;
+  --bg-card-hover: #f1f5f9;
+  --bg-muted: #f1f5f9;
+  --border-panel: #e2e8f0;
+  --border-card: #cbd5e1;
+}
+
+/* Classic Tabletop UI Style */
+html[data-style='classic'] {
+  --radius-panel: 1.05rem;
+  --radius-card: 0.7rem;
+  --radius-btn: 0.7rem;
+}
+html[data-style='classic'][data-theme='dark'] {
+  --bg-app: #14110f;
+  --bg-app-image: radial-gradient(ellipse 85% 45% at 50% 0%, rgba(161, 98, 7, 0.18), transparent 65%);
+  --bg-header: rgba(20, 17, 15, 0.92);
+  --bg-panel: #1d1815;
+  --bg-sheet: #1b1613;
+  --bg-card: #241e1a;
+  --bg-card-hover: #2e2621;
+  --border-panel: rgba(217, 119, 6, 0.36);
+  --border-card: rgba(168, 127, 74, 0.28);
+}
+html[data-style='classic'][data-theme='light'] {
+  --bg-app: #f6eedf;
+  --bg-app-image: radial-gradient(ellipse 85% 45% at 50% 0%, rgba(180, 83, 9, 0.12), transparent 65%);
+  --bg-header: rgba(246, 238, 223, 0.93);
+  --bg-panel: #fdfaf3;
+  --bg-sheet: #fdfaf3;
+  --bg-card: #fffdf8;
+  --bg-card-hover: #f3e7d0;
+  --bg-muted: #ede2cc;
+  --border-panel: rgba(180, 83, 9, 0.3);
+  --border-card: rgba(146, 108, 63, 0.3);
+}
+
+/* iOS Standalone Light Mode: ensure white status bar text over Dynamic Island stays readable */
+@media (display-mode: standalone) {
+  html[data-theme='light'] body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: env(safe-area-inset-top, 0px);
+    background: #14110f;
+    z-index: 200;
+    pointer-events: none;
+  }
+}
