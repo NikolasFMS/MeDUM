@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Game Table Screen (Phase: setup) — Zero-Scroll 2x5 Board View
+   Game Table Screen (Phase 1/4: Стол) — Zero-Scroll 2x5 Board View
    ========================================================================== */
 (function (root) {
   'use strict';
@@ -79,18 +79,25 @@
 
     return (
       '<div class="screen-fit">' +
-      // Compact 1-line HUD Strip
+      // Round Step Progress Rail
+      M.ui.renderStepRail(
+        1,
+        4,
+        (t.round || (lang === 'ru' ? 'Раунд' : 'Round')) + ' ' + gs.currentRound + ' · ' + (lang === 'ru' ? 'Обзор стола' : 'Table Overview'),
+        lang === 'ru' ? 'Этап 1 из 4' : 'Step 1 of 4'
+      ) +
+
+      // Compact Score Strip (Right-aligned Effects trigger)
       '<div class="hud-strip">' +
       '<div class="hud-left">' +
-      '<span class="hud-round tabular-nums">' + esc(t.round || (lang === 'ru' ? 'Раунд' : 'Round')) + ' ' + gs.currentRound + '</span>' +
-      '<span class="hud-sep">·</span>' +
       '<div class="hud-score tabular-nums">' +
       '<span class="score-item sealed" title="' + esc(terms.sealed) + '">' +
       ico('shield', 'xs') + ' ' + gs.sealedCount + '/' + targetSealed +
       ' ' + renderScorePips(gs.sealedCount, targetSealed, 'sealed') +
       '</span>' +
       (gs.mode === 'standard'
-        ? '<span class="score-item lost" title="' + esc(terms.lost) + '">' +
+        ? '<span class="hud-sep">·</span>' +
+          '<span class="score-item lost" title="' + esc(terms.lost) + '">' +
           ico('skull', 'xs') + ' ' + gs.lostCount + '/' + targetLost +
           '</span>'
         : '') +
@@ -108,10 +115,10 @@
       // Full-Viewport 2x5 Board Grid
       '<div class="grid-rooms-fit">' + tilesHtml + '</div>' +
 
-      // Bottom Action Dock
+      // Right-Hand Ergonomic Action Dock
       '<div class="dock-bar">' +
       (hasHistory
-        ? '<button type="button" class="btn btn-sec" data-act="open-history" aria-label="' + esc(t.roundHistory || 'History') + '">' +
+        ? '<button type="button" class="btn btn-sec btn-icon" data-act="open-history" aria-label="' + esc(t.roundHistory || 'History') + '">' +
           ico('history', 'sm') +
           '</button>'
         : '') +

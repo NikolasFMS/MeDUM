@@ -2,7 +2,7 @@
 // Strictly scoped to this app's directory and cache prefix so sibling GitHub Pages apps are never affected.
 
 const CACHE_PREFIX = 'medium-mansion-vanilla-';
-const APP_CACHE = CACHE_PREFIX + 'v10';
+const APP_CACHE = CACHE_PREFIX + 'v11';
 const FONT_CACHE = CACHE_PREFIX + 'fonts-v1';
 
 const PRECACHE_ASSETS = [
@@ -14,6 +14,8 @@ const PRECACHE_ASSETS = [
   './pwa-192x192.png',
   './pwa-512x512.png',
   './pwa-maskable-512x512.png',
+  './src/assets/images/edition_mansion_art_1797230972330.jpg',
+  './src/assets/images/edition_secrets_art_1797230975357.jpg',
   './css/tokens.css',
   './css/layout.css',
   './css/animations.css',

@@ -1,38 +1,76 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
   <defs>
-    <radialGradient id="bg" cx="50%" cy="42%" r="65%">
-      <stop offset="0%" stop-color="#29211a" />
-      <stop offset="65%" stop-color="#14110f" />
-      <stop offset="100%" stop-color="#09090b" />
+    <radialGradient id="bg" cx="50%" cy="38%" r="70%">
+      <stop offset="0%" stop-color="#2c1f16" />
+      <stop offset="55%" stop-color="#141013" />
+      <stop offset="100%" stop-color="#09080b" />
     </radialGradient>
-    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#fde68a" />
-      <stop offset="50%" stop-color="#f59e0b" />
+    <linearGradient id="brass" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fef08a" />
+      <stop offset="45%" stop-color="#f59e0b" />
       <stop offset="100%" stop-color="#b45309" />
     </linearGradient>
+    <linearGradient id="brassSoft" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fde68a" stop-opacity="0.7" />
+      <stop offset="100%" stop-color="#92400e" stop-opacity="0.2" />
+    </linearGradient>
+    <radialGradient id="irisGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fef3c7" />
+      <stop offset="45%" stop-color="#f59e0b" />
+      <stop offset="100%" stop-color="#78350f" />
+    </radialGradient>
   </defs>
 
-  <rect width="512" height="512" fill="url(#bg)" />
+  <!-- Deep velvet obsidian canvas -->
+  <rect width="512" height="512" rx="112" fill="url(#bg)" />
 
-  <!-- Subtle gothic outer arch / compass ring within safe zone -->
-  <circle cx="256" cy="256" r="168" fill="none" stroke="url(#gold)" stroke-width="5" stroke-opacity="0.35" />
-  <circle cx="256" cy="256" r="148" fill="none" stroke="url(#gold)" stroke-width="2" stroke-opacity="0.2" stroke-dasharray="8 8" />
+  <!-- Subtle octagonal Art-Deco medallion frame -->
+  <polygon
+    points="256,54 398,114 458,256 398,398 256,458 114,398 54,256 114,114"
+    fill="#120e11"
+    fill-opacity="0.55"
+    stroke="url(#brass)"
+    stroke-width="6"
+    stroke-opacity="0.5"
+  />
+  <circle cx="256" cy="256" r="176" fill="none" stroke="url(#brassSoft)" stroke-width="3" stroke-dasharray="10 10" />
 
-  <!-- Mystical Eye outline -->
+  <!-- Cardinal rays -->
+  <g stroke="url(#brass)" stroke-width="5" stroke-linecap="round" opacity="0.65">
+    <line x1="256" y1="78" x2="256" y2="112" />
+    <line x1="256" y1="400" x2="256" y2="434" />
+    <line x1="78" y1="256" x2="106" y2="256" />
+    <line x1="406" y1="256" x2="434" y2="256" />
+  </g>
+
+  <!-- Seance Eye outer almond -->
   <path
-    d="M112 256 C152 184, 206 160, 256 160 C306 160, 360 184, 400 256 C360 328, 306 352, 256 352 C206 352, 152 328, 112 256 Z"
-    fill="#120f0d"
-    stroke="url(#gold)"
+    d="M98 256 C144 176, 200 148, 256 148 C312 148, 368 176, 414 256 C368 336, 312 364, 256 364 C200 364, 144 336, 98 256 Z"
+    fill="#100c0e"
+    stroke="url(#brass)"
     stroke-width="14"
     stroke-linejoin="round"
   />
 
-  <!-- Inner iris -->
-  <circle cx="256" cy="256" r="56" fill="none" stroke="url(#gold)" stroke-width="10" />
-  <circle cx="256" cy="256" r="24" fill="url(#gold)" />
-  <circle cx="246" cy="246" r="7" fill="#120f0d" />
+  <!-- Inner filigree contour -->
+  <path
+    d="M128 256 C166 194, 210 172, 256 172 C302 172, 346 194, 384 256 C346 318, 302 340, 256 340 C210 340, 166 318, 128 256 Z"
+    fill="none"
+    stroke="url(#brass)"
+    stroke-width="3.5"
+    stroke-opacity="0.45"
+  />
 
-  <!-- Top & bottom cardinal stars -->
-  <path d="M256 96 L263 116 L283 123 L263 130 L256 150 L249 130 L229 123 L249 116 Z" fill="url(#gold)" opacity="0.85" />
-  <path d="M256 362 L263 382 L283 389 L263 396 L256 416 L249 396 L229 389 L249 382 Z" fill="url(#gold)" opacity="0.85" />
+  <!-- Faceted golden iris -->
+  <circle cx="256" cy="256" r="68" fill="url(#irisGlow)" fill-opacity="0.22" stroke="url(#brass)" stroke-width="9" />
+  <polygon points="256,198 308,256 256,314 204,256" fill="none" stroke="url(#brass)" stroke-width="4" stroke-opacity="0.6" />
+
+  <!-- Keyhole pupil (mansion mystery motif) -->
+  <circle cx="256" cy="244" r="24" fill="url(#brass)" />
+  <path d="M245 256 L267 256 L274 294 L238 294 Z" fill="url(#brass)" />
+  <circle cx="248" cy="238" r="6" fill="#100c0e" />
+
+  <!-- Top & bottom four-point stars -->
+  <path d="M256 106 L262 122 L278 128 L262 134 L256 150 L250 134 L234 128 L250 122 Z" fill="url(#brass)" />
+  <path d="M256 362 L262 378 L278 384 L262 390 L256 406 L250 390 L234 384 L250 378 Z" fill="url(#brass)" />
 </svg>

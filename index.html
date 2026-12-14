@@ -2,12 +2,12 @@
 <html lang="ru" data-theme="dark" data-style="atmospheric" data-font="rounded" data-font-size="md" data-edition="mansion">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover" />
     <title>Медиум</title>
     <meta name="description" content="Помощник для настольной игры «Медиум»" />
     <meta property="og:title" content="Медиум" />
     <meta property="og:description" content="Помощник для настольной игры «Медиум»" />
-    <meta name="theme-color" content="#09090b" />
+    <meta name="theme-color" content="#0b0a0e" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -18,14 +18,14 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Lora:wght@500;600;700&family=Manrope:wght@500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700;800&family=Lora:wght@600;700&family=Manrope:wght@500;600;700;800&family=Philosopher:wght@700&display=swap"
       rel="stylesheet"
       media="print"
       onload="this.media='all'"
     />
     <noscript>
       <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Lora:wght@500;600;700&family=Manrope:wght@500;600;700;800&display=swap"
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700;800&family=Lora:wght@600;700&family=Manrope:wght@500;600;700;800&family=Philosopher:wght@700&display=swap"
         rel="stylesheet"
       />
     </noscript>
@@ -51,13 +51,13 @@
           var bg =
             d.dataset.theme === 'light'
               ? d.dataset.style === 'minimalist'
-                ? '#f8fafc'
+                ? '#f4f6f9'
                 : d.dataset.style === 'classic'
-                ? '#f6eedf'
-                : '#faf6ee'
+                ? '#f5ecd9'
+                : '#f7f3eb'
               : d.dataset.style === 'classic'
-              ? '#14110f'
-              : '#09090b';
+              ? '#14100d'
+              : '#0b0a0e';
           d.style.backgroundColor = bg;
           var meta = document.querySelector('meta[name="theme-color"]');
           if (meta) meta.setAttribute('content', bg);

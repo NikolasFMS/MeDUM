@@ -18,7 +18,7 @@
     return (
       '<div class="' + overlayCls + '" data-act="close-modal-backdrop">' +
       '<div class="' + panelCls + '" role="dialog" aria-modal="true">' +
-      (opts.center ? '' : '<div class="sheet-handle" aria-hidden="true"></div>') +
+      (opts.center ? '' : '<div class="sheet-handle-zone" id="sheet-drag-handle" aria-hidden="true"><div class="sheet-handle"></div></div>') +
       '<div class="sheet-header">' +
       '<h3 class="sheet-title">' + (opts.icon ? ico(opts.icon, 'sm') : '') + ' ' + esc(opts.title) + '</h3>' +
       '<button type="button" class="sheet-close-btn" data-act="close-modal" aria-label="Close">' + ico('close', 'sm') + '</button>' +
@@ -121,8 +121,8 @@
 
       '<div class="grid-4">' +
       [
-        { id: 'rounded', label: 'Manrope' },
-        { id: 'sans', label: 'Inter' },
+        { id: 'rounded', label: 'Philosopher' },
+        { id: 'sans', label: 'Manrope' },
         { id: 'serif', label: 'Lora' },
         { id: 'system', label: 'System' },
       ]
@@ -169,25 +169,35 @@
       '</button>' +
       '</div>' +
 
-      // Offline & PWA Section
+      // Offline, Safe Reinstall & PWA Section
       '<div class="sheet-section">' +
-      '<div class="sheet-section-title">' + esc(lang === 'ru' ? 'Автономная работа (PWA)' : 'Offline & PWA') + '</div>' +
-      '<div class="info-block">' +
+      '<div class="sheet-section-title">' + esc(lang === 'ru' ? 'Приложение и обновления' : 'App & Updates') + '</div>' +
+      '<div class="info-block emerald">' +
       '<div class="info-block-title">' +
-      '<span>' + esc(app.swReady ? (lang === 'ru' ? 'Готово к работе без интернета' : 'Ready for Offline Play') : (lang === 'ru' ? 'Автономный кэш активен' : 'Offline Cache Active')) + '</span>' +
-      '<span class="text-xs text-emerald fw-700">v10</span>' +
+      '<span>' + esc(lang === 'ru' ? 'Переустановка без потери сохранений' : 'Safe Reinstall (Keep Saves)') + '</span>' +
       '</div>' +
       '<div class="info-block-body">' +
       esc(
         lang === 'ru'
-          ? 'Сохранения и кэш изолированы префиксом medium-mansion-vanilla и не затрагивают другие приложения на GitHub Pages.'
-          : 'Storage and cache are strictly isolated under medium-mansion-vanilla and never touch sibling GitHub Pages apps.'
+          ? 'Перезагрузит кэш, файлы и Service Worker с нуля. Текущая партия, выбранные наборы и настройки останутся в полной сохранности.'
+          : 'Refreshes app files, cache, and Service Worker cleanly. Your active match, packs, and settings stay completely intact.'
       ) +
       '</div>' +
-      '<div class="row-wrap" style="margin-top:0.35rem">' +
+      '<div class="row-wrap" style="margin-top:0.25rem">' +
+      '<button type="button" class="btn btn-sm btn-emerald btn-full" data-act="open-reinstall-confirm">' +
+      ico('reinstall', 'sm') + ' ' + esc(lang === 'ru' ? 'Переустановить без потери сохранений' : 'Reinstall Without Losing Saves') +
+      '</button>' +
+      '</div>' +
+      '</div>' +
+
+      '<div class="info-block">' +
+      '<div class="info-block-title">' +
+      '<span>' + esc(app.swReady ? (lang === 'ru' ? 'Готово к работе без интернета' : 'Ready for Offline Play') : (lang === 'ru' ? 'Автономный режим активен' : 'Offline Mode Active')) + '</span>' +
+      '</div>' +
+      '<div class="row-wrap" style="margin-top:0.15rem">' +
       (app.swUpdateAvailable
-        ? '<button type="button" class="btn btn-xs btn-emerald" data-act="apply-sw-update">' +
-          ico('download', 'xs') + ' ' + esc(lang === 'ru' ? 'Обновить версию' : 'Apply Update') +
+        ? '<button type="button" class="btn btn-xs btn-primary" data-act="apply-sw-update">' +
+          ico('download', 'xs') + ' ' + esc(lang === 'ru' ? 'Применить обновление' : 'Apply Update') +
           '</button>'
         : '') +
       (!app.isInstalled
@@ -196,7 +206,7 @@
           '</button>'
         : '') +
       '<button type="button" class="btn btn-xs btn-ghost" data-act="open-clear-cache">' +
-      ico('trash', 'xs') + ' ' + esc(lang === 'ru' ? 'Сбросить кэш' : 'Reset Cache') +
+      ico('trash', 'xs') + ' ' + esc(lang === 'ru' ? 'Полный сброс данных' : 'Erase All Data') +
       '</button>' +
       '</div>' +
       '</div>' +
@@ -1125,6 +1135,44 @@
     });
   }
 
+  function renderUpcomingSheet() {
+    const DATA = root.MEDIUM_DATA;
+    const lang = M.app.lang;
+    const t = M.state.T();
+    const { esc } = M.utils;
+    const upcomingList = (DATA.EXPANSIONS || []).filter((e) => !e.available);
+
+    const body =
+      '<div class="stack-xs">' +
+      upcomingList
+        .map((exp) => {
+          const tr =
+            DATA.EXPANSION_TRANSLATIONS &&
+            DATA.EXPANSION_TRANSLATIONS[exp.id] &&
+            DATA.EXPANSION_TRANSLATIONS[exp.id][lang];
+          const name =
+            typeof tr === 'string'
+              ? tr
+              : tr && typeof tr.title === 'string'
+              ? tr.title
+              : exp.title;
+          return (
+            '<div class="info-block">' +
+            '<div class="info-block-title"><span>' + esc(name) + '</span><span class="text-xs text-muted">' + esc(t.comingSoon || (lang === 'ru' ? 'Скоро' : 'Soon')) + '</span></div>' +
+            '</div>'
+          );
+        })
+        .join('') +
+      '</div>';
+
+    return wrapSheet({
+      title: lang === 'ru' ? 'Другие коробки серии' : 'Upcoming Editions',
+      icon: 'layers',
+      compact: true,
+      body,
+    });
+  }
+
   function renderActiveModal() {
     const modal = M.app.modal;
     if (!modal) return '';
@@ -1155,6 +1203,21 @@
         return renderHistorySheet();
       case 'iosInstall':
         return renderIOSInstallSheet();
+      case 'upcoming':
+        return renderUpcomingSheet();
+      case 'reinstallConfirm':
+        return renderConfirmDialog({
+          title: lang === 'ru' ? 'Переустановить приложение?' : 'Reinstall App Safely?',
+          icon: 'reinstall',
+          text:
+            lang === 'ru'
+              ? 'Кэш и Service Worker будут переустановлены заново. Ваша текущая партия, настройки и выбранные колоды останутся полностью нетронутыми.'
+              : 'App cache and Service Worker will be cleanly reinstalled. Your current game, packs, and settings will remain completely untouched.',
+          cancelLabel: lang === 'ru' ? 'Отмена' : 'Cancel',
+          confirmLabel: lang === 'ru' ? 'Переустановить' : 'Reinstall',
+          confirmAct: 'confirm-reinstall-app',
+          danger: false,
+        });
       case 'homeConfirm':
         return renderConfirmDialog({
           title: lang === 'ru' ? 'Выйти в главное меню?' : 'Return to Main Menu?',
@@ -1201,14 +1264,14 @@
         });
       case 'clearCacheConfirm':
         return renderConfirmDialog({
-          title: lang === 'ru' ? 'Сбросить кэш приложения?' : 'Reset App Cache?',
+          title: lang === 'ru' ? 'Стереть все данные?' : 'Erase All App Data?',
           icon: 'trash',
           text:
             lang === 'ru'
-              ? 'Будут очищены только кэш и сохранённые настройки Медиума. Другие сайты и приложения не затронутся.'
-              : 'Only Medium cache and preferences will be cleared. Other apps remain untouched.',
+              ? 'Будут удалены и кэш, и текущая сохранённая партия с настройками Медиума. Если нужно только обновить приложение — используйте безопасную переустановку.'
+              : 'This erases both cache and your saved match & preferences. To refresh without losing saves, use Safe Reinstall instead.',
           cancelLabel: lang === 'ru' ? 'Отмена' : 'Cancel',
-          confirmLabel: lang === 'ru' ? 'Сбросить' : 'Reset',
+          confirmLabel: lang === 'ru' ? 'Стереть всё' : 'Erase All',
           confirmAct: 'confirm-clear-cache',
           danger: true,
         });

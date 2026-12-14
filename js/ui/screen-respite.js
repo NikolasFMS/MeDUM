@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Respite & Game Over Screens (Including Spy Telegram Selection Behind Seal)
+   Respite (Step 4/4) & Game Over Screens (Including Spy Telegram Selection)
    ========================================================================== */
 (function (root) {
   'use strict';
@@ -15,11 +15,13 @@
     const terms = M.state.getBoxTerms(gs.version);
     const { esc } = M.utils;
     const { ico } = M.icons;
+    const roundPrefix = (t.round || (lang === 'ru' ? 'Раунд' : 'Round')) + ' ' + gs.currentRound;
 
     // Spy Telegram Selection sub-step (when Telegrams active)
     if (gs.pendingSpyTelegramChoice && Array.isArray(gs.spyTelegramHand) && gs.spyTelegramHand.length > 0) {
       if (!app.spyRespiteUnlocked) {
         return M.ui.renderPrivacySeal({
+          stepRail: M.ui.renderStepRail(4, 4, roundPrefix + ' · ' + terms.respitePhase, lang === 'ru' ? 'Этап 4 из 4' : 'Step 4 of 4'),
           kicker: terms.respitePhase,
           title: terms.ghostRole + ' · ' + (lang === 'ru' ? 'Телеграмма' : 'Telegram'),
           hint:
@@ -54,10 +56,7 @@
 
       return (
         '<div class="screen-fit">' +
-        '<div class="hud-strip">' +
-        '<span class="hud-round">' + esc(lang === 'ru' ? 'Секретная телеграмма Шпиона' : 'Spy’s Secret Telegram') + '</span>' +
-        '<span class="text-xs text-muted">' + esc(lang === 'ru' ? 'На след. раунд' : 'Next round') + '</span>' +
-        '</div>' +
+        M.ui.renderStepRail(4, 4, roundPrefix + ' · ' + (lang === 'ru' ? 'Телеграмма Шпиона' : 'Spy Telegram'), lang === 'ru' ? 'Этап 4 из 4' : 'Step 4 of 4') +
 
         '<div class="stack-sm" style="flex:1 1 auto;overflow-y:auto">' +
         cardsHtml +
@@ -92,12 +91,12 @@
     const targetSealed = gs.mode === 'duo' ? gs.targetSealedCount || 5 : 5;
 
     return (
+      '<div class="screen-fit">' +
+      M.ui.renderStepRail(4, 4, roundPrefix + ' · ' + terms.respitePhase, lang === 'ru' ? 'Этап 4 из 4' : 'Step 4 of 4') +
       '<div class="screen-center">' +
       '<div class="verdict-card">' +
-      '<div class="text-xs fw-800 text-accent" style="text-transform:uppercase;letter-spacing:0.08em">' +
-      esc(terms.respitePhase) +
-      '</div>' +
-      '<h2 style="font-size:1.35rem">' + esc((t.round || (lang === 'ru' ? 'Раунд' : 'Round')) + ' ' + gs.currentRound + ' ' + (lang === 'ru' ? 'завершён' : 'Complete')) + '</h2>' +
+      '<div class="text-xs fw-800 text-accent">' + esc(terms.respitePhase) + '</div>' +
+      '<h2 style="font-size:1.42rem">' + esc(roundPrefix + ' ' + (lang === 'ru' ? 'завершён' : 'Complete')) + '</h2>' +
 
       '<div class="verdict-stats tabular-nums">' +
       '<div class="verdict-stat-box">' +
@@ -129,6 +128,7 @@
       esc(lang === 'ru' ? 'К раунду ' : 'Next Round ') + (gs.currentRound + 1) + ' ' + ico('arrowRight', 'sm') +
       '</button>' +
       '</div>' +
+      '</div>' +
       '</div>'
     );
   }
@@ -159,10 +159,10 @@
       ico(huntersWon ? 'trophy' : 'skull', 'xl') +
       '</div>' +
       '<div>' +
-      '<div class="text-xs fw-800 ' + (huntersWon ? 'text-emerald' : 'text-red') + '" style="text-transform:uppercase;letter-spacing:0.08em">' +
+      '<div class="text-xs fw-800 ' + (huntersWon ? 'text-emerald' : 'text-red') + '">' +
       esc(title) +
       '</div>' +
-      '<h2 style="font-size:1.4rem;margin-top:0.2rem">' + esc(headline) + '</h2>' +
+      '<h2 style="font-size:1.45rem;margin-top:0.2rem">' + esc(headline) + '</h2>' +
       '</div>' +
       '<p class="text-sm text-muted">' + esc(desc) + '</p>' +
 

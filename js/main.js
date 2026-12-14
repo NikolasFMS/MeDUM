@@ -56,7 +56,7 @@
     const val = el.getAttribute('data-val');
 
     switch (act) {
-      /* ---------- Header Logo = Smart Home/Exit ---------- */
+      /* ---------- Header Logo = Smart Home/Back ---------- */
       case 'logo-home': {
         M.sound.playClick();
         if (gs && gs.phase !== 'gameover') {
@@ -64,7 +64,7 @@
           M.ui.render();
         } else if (gs && gs.phase === 'gameover') {
           exitToHome();
-        } else if (app.setup.step === 'parameters') {
+        } else if (app.setup.step !== 'version') {
           app.setup.step = 'version';
           M.state.persistPrefs();
           M.ui.render();
@@ -115,6 +115,24 @@
         app.modal = 'plan';
         M.ui.render();
         return;
+      case 'toggle-map-drawer':
+        if (el && el.dataset && el.dataset.suppressClick === '1') return;
+        M.sound.playClick();
+        if (typeof M.ui.setMapDrawerState === 'function') {
+          M.ui.setMapDrawerState(!app.mapDrawerOpen);
+        }
+        return;
+      case 'close-map-drawer':
+        M.sound.playClick();
+        if (typeof M.ui.setMapDrawerState === 'function') {
+          M.ui.setMapDrawerState(false);
+        }
+        return;
+      case 'open-upcoming':
+        M.sound.playClick();
+        app.modal = 'upcoming';
+        M.ui.render();
+        return;
       case 'open-effects':
         M.sound.playClick();
         app.modal = 'effects';
@@ -139,6 +157,11 @@
       case 'open-violation-confirm':
         M.sound.playClick();
         app.modal = 'violationConfirm';
+        M.ui.render();
+        return;
+      case 'open-reinstall-confirm':
+        M.sound.playClick();
+        app.modal = 'reinstallConfirm';
         M.ui.render();
         return;
       case 'open-clear-cache':
@@ -221,6 +244,11 @@
           M.ui.render();
         }
         return;
+      case 'confirm-reinstall-app':
+        M.sound.playClick();
+        app.isIntentionalReload = true;
+        M.storage.reinstallAppPreserveSaves();
+        return;
       case 'confirm-clear-cache':
         M.sound.playClick();
         app.isIntentionalReload = true;
@@ -229,15 +257,29 @@
         });
         return;
 
-      /* ---------- Setup Flow ---------- */
+      /* ---------- 3-Step Setup Wizard Flow ---------- */
       case 'select-version':
         if (M.registry.hasEdition(id)) {
           M.sound.playSelect();
           app.setup.version = id;
-          app.setup.step = 'parameters';
+          app.setup.step = 'mode';
           M.state.persistPrefs();
           M.ui.render();
         }
+        return;
+      case 'setup-next-step':
+        M.sound.playClick();
+        if (app.setup.step === 'version') app.setup.step = 'mode';
+        else if (app.setup.step === 'mode') app.setup.step = 'rules';
+        M.state.persistPrefs();
+        M.ui.render();
+        return;
+      case 'setup-prev-step':
+        M.sound.playClick();
+        if (app.setup.step === 'rules') app.setup.step = 'mode';
+        else app.setup.step = 'version';
+        M.state.persistPrefs();
+        M.ui.render();
         return;
       case 'back-to-versions':
         M.sound.playClick();
@@ -701,10 +743,16 @@
     });
 
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && M.app.modal) {
-        M.app.modal = null;
-        M.ui.render();
-        return;
+      if (e.key === 'Escape') {
+        if (M.app.mapDrawerOpen && typeof M.ui.setMapDrawerState === 'function') {
+          M.ui.setMapDrawerState(false);
+          return;
+        }
+        if (M.app.modal) {
+          M.app.modal = null;
+          M.ui.render();
+          return;
+        }
       }
       if (
         M.state.isGameActive() &&
@@ -722,6 +770,11 @@
     });
 
     window.addEventListener('popstate', () => {
+      if (M.app.mapDrawerOpen && typeof M.ui.setMapDrawerState === 'function') {
+        M.ui.setMapDrawerState(false);
+        M.state.ensureHistoryGuard();
+        return;
+      }
       if (M.app.modal) {
         M.app.modal = null;
         M.state.ensureHistoryGuard();
@@ -749,6 +802,15 @@
   }
 
   function boot() {
+    // Strip ?reinstalled= query param cleanly after safe reinstall
+    try {
+      const url = new URL(window.location.href);
+      if (url.searchParams.has('reinstalled')) {
+        url.searchParams.delete('reinstalled');
+        window.history.replaceState(window.history.state, '', url.pathname + url.search + url.hash);
+      }
+    } catch {}
+
     M.state.createAppState();
     M.state.applyDocumentPrefs();
     bindGlobalEvents();

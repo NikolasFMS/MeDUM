@@ -142,6 +142,76 @@
     window.location.reload();
   }
 
+  // Safe App Reinstall: clears ONLY Cache Storage and Service Worker while
+  // strictly backing up, preserving, and verifying ALL saved localStorage data!
+  async function reinstallAppPreserveSaves() {
+    const appScopeUrl = new URL('./', window.location.href).href;
+
+    // 1. Flush current in-memory state & snapshot all own localStorage keys
+    try {
+      if (M.state) {
+        if (typeof M.state.persistPrefs === 'function') M.state.persistPrefs();
+        if (typeof M.state.persistGameState === 'function') M.state.persistGameState();
+      }
+    } catch {}
+
+    const saveSnapshot = {};
+    try {
+      Object.keys(localStorage).forEach((k) => {
+        if (k.startsWith(LS_PREFIX)) {
+          const val = localStorage.getItem(k);
+          if (val !== null) saveSnapshot[k] = val;
+        }
+      });
+    } catch {}
+
+    // 2. Clear ONLY this app's Cache Storage buckets (never touch localStorage)
+    try {
+      if ('caches' in window) {
+        const names = await caches.keys();
+        const own = names.filter((n) => n.startsWith(CACHE_PREFIX));
+        await Promise.all(own.map((n) => caches.delete(n)));
+      }
+    } catch {}
+
+    // 3. Unregister ONLY this app's Service Worker so fresh files & SW install cleanly
+    try {
+      if ('serviceWorker' in navigator) {
+        const reg = await navigator.serviceWorker.getRegistration('./');
+        if (reg && reg.scope === appScopeUrl) {
+          await reg.unregister();
+        } else {
+          const regs = await navigator.serviceWorker.getRegistrations();
+          await Promise.all(
+            regs.filter((r) => r.scope === appScopeUrl).map((r) => r.unregister())
+          );
+        }
+      }
+    } catch {}
+
+    // 4. Verify & restore snapshot to guarantee zero save damage
+    try {
+      Object.keys(saveSnapshot).forEach((k) => {
+        if (localStorage.getItem(k) !== saveSnapshot[k]) {
+          localStorage.setItem(k, saveSnapshot[k]);
+        }
+      });
+    } catch {}
+
+    if (M.app) {
+      M.app.isIntentionalReload = true;
+    }
+
+    // Reload clean URL with cache-bust parameter stripped on next boot
+    try {
+      const nextUrl = new URL(window.location.href);
+      nextUrl.searchParams.set('reinstalled', String(Date.now()));
+      window.location.replace(nextUrl.toString());
+    } catch {
+      window.location.reload();
+    }
+  }
+
   async function requestPersistentStorage() {
     try {
       if (navigator.storage && typeof navigator.storage.persist === 'function') {
@@ -160,6 +230,7 @@
     lsRemove,
     lsGetJSON,
     clearAppCacheIsolated,
+    reinstallAppPreserveSaves,
     requestPersistentStorage,
   };
 

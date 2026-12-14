@@ -160,9 +160,15 @@
         byVersion[ed.id] = sanitizeSetupProfile(storedV2.byVersion[ed.id], ed.id);
       });
       const ver = M.registry.hasEdition(storedV2.version) ? storedV2.version : 'mansion';
+      const step =
+        storedV2.step === 'rules'
+          ? 'rules'
+          : storedV2.step === 'mode' || storedV2.step === 'parameters'
+          ? 'mode'
+          : 'version';
       return {
         version: ver,
-        step: storedV2.step === 'parameters' ? 'parameters' : 'version',
+        step,
         byVersion,
       };
     }
@@ -191,9 +197,15 @@
     });
 
     const ver = M.registry.hasEdition(legacySetup.version) ? legacySetup.version : 'mansion';
+    const legacyStep =
+      legacySetup.step === 'rules'
+        ? 'rules'
+        : legacySetup.step === 'mode' || legacySetup.step === 'parameters'
+        ? 'mode'
+        : 'version';
     return {
       version: ver,
-      step: legacySetup.step === 'parameters' ? 'parameters' : 'version',
+      step: legacyStep,
       byVersion,
     };
   }
@@ -328,8 +340,9 @@
 
       gameState: loadInitialGameState(),
 
-      // Transient UI state (sheets / modals / animations)
+      // Transient UI state (sheets / modals / drawers / animations)
       modal: null,
+      mapDrawerOpen: false,
       rulesTab: 'rules',
       packsDraft: null,
       inspectRoomId: null,
@@ -412,13 +425,13 @@
     const bgHex =
       app.themeMode === 'light'
         ? app.uiStyle === 'minimalist'
-          ? '#f8fafc'
+          ? '#f4f6f9'
           : app.uiStyle === 'classic'
-          ? '#f6eedf'
-          : '#faf6ee'
+          ? '#f5ecd9'
+          : '#f7f3eb'
         : app.uiStyle === 'classic'
-        ? '#14110f'
-        : '#09090b';
+        ? '#14100d'
+        : '#0b0a0e';
     d.style.backgroundColor = bgHex;
     if (document.body) document.body.style.backgroundColor = bgHex;
 

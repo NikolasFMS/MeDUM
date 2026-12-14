@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Hunt / Interception Screen — Timer Capsule, 3D-Flipping Clues, Active Rooms
+   Hunt / Interception Screen (Step 3/4) — Timer, Flipping Clues, Active Rooms
    ========================================================================== */
 (function (root) {
   'use strict';
@@ -26,8 +26,9 @@
     const hasTg10 = M.telegrams.hasActive(gs, 'tg-10');
     const canEditTimer = !gs.modifiers.blitzTimer && !hasTg10;
     const activeTelegrams = Array.isArray(gs.activeTelegrams) ? gs.activeTelegrams : [];
+    const roundPrefix = (t.round || (lang === 'ru' ? 'Раунд' : 'Round')) + ' ' + gs.currentRound;
 
-    // Revealed Verdict View (Dramatic Result Card)
+    // Revealed Verdict View (Dramatic Single-Screen Result Card)
     if (hp.resultRevealed) {
       const targetRoom = gs.currentHideout
         ? gs.rooms.find((r) => r.id === gs.currentHideout.roomId)
@@ -42,14 +43,16 @@
       const needsTg06Pick = Boolean(hp.tg06UnsealPending) && sealedRooms.length > 0;
 
       const decoyIds = new Set(
-        (gs.mode === 'duo'
+        gs.mode === 'duo'
           ? gs.duoSpiritClue
             ? [gs.duoSpiritClue.id]
             : []
-          : (gs.ghostChosenClues || []).map((c) => c.id))
+          : (gs.ghostChosenClues || []).map((c) => c.id)
       );
 
       return (
+        '<div class="screen-fit">' +
+        M.ui.renderStepRail(3, 4, roundPrefix + ' · ' + (lang === 'ru' ? 'Вскрытие' : 'Reveal'), lang === 'ru' ? 'Этап 3 из 4' : 'Step 3 of 4') +
         '<div class="screen-center">' +
         '<div class="verdict-card ' +
         (isOk ? 'sealed anim-seal-stamp' : 'lost anim-breach-shake') +
@@ -58,17 +61,16 @@
         ico(isOk ? 'shield' : 'skull', 'xl') +
         '</div>' +
         '<div>' +
-        '<div class="text-xs fw-800 ' + (isOk ? 'text-emerald' : 'text-red') + '" style="text-transform:uppercase;letter-spacing:0.08em">' +
+        '<div class="text-xs fw-800 ' + (isOk ? 'text-emerald' : 'text-red') + '">' +
         esc(hp.violationTriggered ? (lang === 'ru' ? 'Нарушение телеграммы' : 'Telegram Violation') : terms.checkHideoutBadge) +
         '</div>' +
-        '<h2 style="font-size:1.35rem;margin-top:0.2rem">' + esc(targetName) + '</h2>' +
+        '<h2 style="font-size:1.42rem;margin-top:0.2rem">' + esc(targetName) + '</h2>' +
         (!isOk && !hp.violationTriggered && guessedRoom
           ? '<div class="text-xs text-muted" style="margin-top:0.2rem">' + esc(terms.hunterPicked) + ' ' + esc(guessedName) + '</div>'
           : '') +
         '</div>' +
         '<p class="text-sm text-muted">' + esc(isOk ? terms.sealedResult : terms.lostResult) + '</p>' +
 
-        // Clue breakdown (who placed which card)
         '<div class="row-wrap" style="justify-content:center">' +
         gs.revealedClues
           .map((c) => {
@@ -83,7 +85,6 @@
           .join('') +
         '</div>' +
 
-        // Telegram #6 Unseal Picker if active and round lost
         (needsTg06Pick
           ? '<div class="info-block red" style="text-align:left">' +
             '<div class="info-block-title">' + esc(lang === 'ru' ? 'Телеграмма №6: снять печать' : 'Telegram #6: Unseal a Room') + '</div>' +
@@ -105,6 +106,7 @@
         '<button type="button" class="btn ' + (isOk ? 'btn-emerald' : 'btn-danger') + ' btn-full" data-act="resolve-hunt">' +
         esc(lang === 'ru' ? 'Продолжить' : 'Continue') + ' ' + ico('arrowRight', 'sm') +
         '</button>' +
+        '</div>' +
         '</div>' +
         '</div>'
       );
@@ -166,7 +168,9 @@
 
     return (
       '<div class="screen-fit">' +
-      // Timer Capsule + Progress Bar
+      M.ui.renderStepRail(3, 4, roundPrefix + ' · ' + terms.huntersRole, lang === 'ru' ? 'Этап 3 из 4' : 'Step 3 of 4') +
+
+      // Timer Capsule + Right-aligned Controls
       '<div class="hunt-top-bar">' +
       '<div class="hunt-timer-row">' +
       '<button type="button" class="timer-trigger" data-act="open-timer"' + (canEditTimer ? '' : ' disabled') + ' title="' + esc(lang === 'ru' ? 'Время таймера' : 'Timer duration') + '">' +

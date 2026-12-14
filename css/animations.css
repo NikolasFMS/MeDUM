@@ -1,26 +1,26 @@
 /* ==========================================================================
-   Motion & Game Juice Animations (GPU-Composited, Reduced-Motion Safe)
+   Motion & Tactile Game Feedback (GPU-Composited, <= 240ms, Reduced-Motion Safe)
    ========================================================================== */
 
 @keyframes screenEnter {
   from {
     opacity: 0;
-    transform: translateY(8px);
+    transform: translateY(10px) scale(0.992);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: translateY(0) scale(1);
   }
 }
 
 .anim-screen-enter {
-  animation: screenEnter 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: screenEnter 0.22s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 @keyframes sheetSlideUp {
   from {
     opacity: 0;
-    transform: translateY(28px);
+    transform: translateY(34px);
   }
   to {
     opacity: 1;
@@ -38,7 +38,7 @@
 }
 
 .sheet-panel {
-  animation: sheetSlideUp 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: sheetSlideUp 0.24s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 @keyframes cardFlipIn {
@@ -57,17 +57,17 @@
 }
 
 .anim-flip-in {
-  animation: cardFlipIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: cardFlipIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 @keyframes sealStamp {
   0% {
     opacity: 0;
-    transform: scale(1.26);
+    transform: scale(1.22);
   }
   60% {
     opacity: 1;
-    transform: scale(0.96);
+    transform: scale(0.97);
   }
   100% {
     opacity: 1;
@@ -76,7 +76,7 @@
 }
 
 .anim-seal-stamp {
-  animation: sealStamp 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: sealStamp 0.34s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 @keyframes breachShake {
@@ -88,16 +88,25 @@
 }
 
 .anim-breach-shake {
-  animation: breachShake 0.36s ease-in-out both;
+  animation: breachShake 0.34s ease-in-out both;
 }
 
 @keyframes timerPulse {
   0%, 100% { opacity: 1; }
-  50% { opacity: 0.62; }
+  50% { opacity: 0.58; }
 }
 
 .timer-digits.low {
   animation: timerPulse 1s ease-in-out infinite;
+}
+
+@keyframes subtleFloatUp {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2.5px); }
+}
+
+.swipe-map-chevron {
+  animation: subtleFloatUp 2.2s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
