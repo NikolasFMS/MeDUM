@@ -642,9 +642,78 @@
     } catch {}
   }
 
+  function formatEventBanner(banner) {
+    if (!banner) return '';
+    if (typeof banner === 'string') return banner;
+    const lang = (M.app && M.app.lang) || 'ru';
+    const t = T();
+    switch (banner.type) {
+      case 'fever':
+        return (
+          t.feverBanner ||
+          (lang === 'ru'
+            ? 'Медицинская лихорадка: в следующем раунде таймер Охоты сокращён на 30 сек.'
+            : 'Medical Fever: next round’s Hunt timer is reduced by 30s.')
+        );
+      case 'poltergeist': {
+        const names = lang === 'ru' ? banner.roomNamesRu : banner.roomNamesEn;
+        const pair = Array.isArray(names) && names.length >= 2 ? names[0] + ' ⇄ ' + names[1] : '';
+        return lang === 'ru'
+          ? 'Полтергейст поменял местами артефакты' + (pair ? ': ' + pair : '.')
+          : 'Poltergeist swapped artifacts' + (pair ? ': ' + pair : '.');
+      }
+      case 'fog_cleared':
+        return (
+          t.fogClearedBanner ||
+          (lang === 'ru'
+            ? 'Туман рассеялся — скрытая локация вновь открыта.'
+            : 'The fog lifted — the obscured location is clear again.')
+        );
+      case 'occult_swap_medium':
+        return lang === 'ru'
+          ? 'Оккультный артефакт запечатан: Медиум получает +3 замены подсказок в следующем раунде.'
+          : 'Occult artifact sealed: Medium gets +3 clue swaps next round.';
+      case 'archive_draw_medium':
+        return lang === 'ru'
+          ? 'Архивный артефакт запечатан: Медиум добрал +1 карту и получил +1 замену.'
+          : 'Archive artifact sealed: Medium drew +1 clue and gained +1 swap.';
+      case 'tool_scout':
+        return lang === 'ru'
+          ? 'Инструмент запечатан: Медиуму доступен Тайник колоды (выбор 1 из 3 верхних карт).'
+          : 'Tool sealed: Medium unlocked a Deck Cache (peek top 3, swap 1).';
+      case 'eerie_swap_medium':
+        return lang === 'ru'
+          ? 'Жуткий артефакт запечатан: Медиум получает +2 замены подсказок в следующем раунде.'
+          : 'Eerie artifact sealed: Medium gets +2 clue swaps next round.';
+      case 'occult_swap_ghost':
+        return lang === 'ru'
+          ? 'Оккультный артефакт потерян: Призрак получает +2 замены подсказок.'
+          : 'Occult artifact lost: Ghost gets +2 clue swaps next round.';
+      case 'archive_draw_ghost':
+        return lang === 'ru'
+          ? 'Архивный артефакт потерян: Призрак доберёт +1 бонусную карту.'
+          : 'Archive artifact lost: Ghost draws +1 bonus clue card.';
+      case 'tool_swap_ghost':
+        return lang === 'ru'
+          ? 'Инструмент потерян: Призрак получает +3 замены подсказок.'
+          : 'Tool lost: Ghost gets +3 clue swaps next round.';
+      case 'room_archive_swap':
+        return lang === 'ru'
+          ? 'Свойство комнаты «Архив»: Медиум получает +2 замены в следующем раунде.'
+          : 'Archive room trait: Medium gets +2 swaps next round.';
+      case 'pillar_collapse':
+        return lang === 'ru'
+          ? 'Обрушение опоры: игроки сбросили по 2 случайные карты и добрали новые.'
+          : 'Pillar collapse: hands shuffled — 2 random clues replaced.';
+      default:
+        return banner.text || banner.title || '';
+    }
+  }
+
   M.state = {
     createAppState,
     T,
+    formatEventBanner,
     getDefaultPackForBox,
     migratePackConfig,
     getActiveVersionKey,

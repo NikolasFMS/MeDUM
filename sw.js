@@ -2,7 +2,7 @@
 // Strictly scoped to this app's directory and cache prefix so sibling GitHub Pages apps are never affected.
 
 const CACHE_PREFIX = 'medium-mansion-vanilla-';
-const APP_CACHE = CACHE_PREFIX + 'v9';
+const APP_CACHE = CACHE_PREFIX + 'v10';
 const FONT_CACHE = CACHE_PREFIX + 'fonts-v1';
 
 const PRECACHE_ASSETS = [

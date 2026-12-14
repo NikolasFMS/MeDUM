@@ -12,24 +12,34 @@
     return (DATA && DATA.ARTIFACT_CATEGORIES && DATA.ARTIFACT_CATEGORIES[artifactId]) || null;
   }
 
-  function getRoomTrait(roomId) {
+  function getRoomTrait(roomOrId) {
     const DATA = root.MEDIUM_DATA;
+    const roomId = roomOrId && typeof roomOrId === 'object' ? roomOrId.id : roomOrId;
     return (DATA && DATA.ROOM_TRAITS && DATA.ROOM_TRAITS[roomId]) || null;
   }
 
-  function getArtifactCatLabel(cat, t) {
-    if (cat === 'occult') return t.artCatOccult;
-    if (cat === 'archive') return t.artCatArchive;
-    if (cat === 'tool') return t.artCatTool;
-    if (cat === 'eerie') return t.artCatEerie;
+  function resolveT(tOrLang) {
+    if (tOrLang && typeof tOrLang === 'object') return tOrLang;
+    const DATA = root.MEDIUM_DATA;
+    const lang = typeof tOrLang === 'string' ? tOrLang : (M.app && M.app.lang) || 'ru';
+    return (DATA && DATA.translations && DATA.translations[lang]) || {};
+  }
+
+  function getArtifactCatLabel(cat, tOrLang) {
+    const t = resolveT(tOrLang);
+    if (cat === 'occult') return t.artCatOccult || 'Оккультный';
+    if (cat === 'archive') return t.artCatArchive || 'Архивный';
+    if (cat === 'tool') return t.artCatTool || 'Инструмент';
+    if (cat === 'eerie') return t.artCatEerie || 'Жуткий';
     return '';
   }
 
-  function getRoomTraitLabel(trait, t) {
-    if (trait === 'pillar') return t.roomTraitPillar;
-    if (trait === 'quiet') return t.roomTraitQuiet;
-    if (trait === 'echo') return t.roomTraitEcho;
-    if (trait === 'archive') return t.roomTraitArchive;
+  function getRoomTraitLabel(trait, tOrLang) {
+    const t = resolveT(tOrLang);
+    if (trait === 'pillar') return t.roomTraitPillar || 'Опора';
+    if (trait === 'quiet') return t.roomTraitQuiet || 'Тишина';
+    if (trait === 'echo') return t.roomTraitEcho || 'Эхо';
+    if (trait === 'archive') return t.roomTraitArchive || 'Архив';
     return '';
   }
 

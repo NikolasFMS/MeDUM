@@ -115,9 +115,11 @@
       (banners.length > 0
         ? '<div class="stack-xs" style="text-align:left">' +
           banners
+            .map((b) => M.state.formatEventBanner(b))
+            .filter(Boolean)
             .map(
-              (b) =>
-                '<div class="info-block accent"><div class="info-block-body">' + esc(b) + '</div></div>'
+              (text) =>
+                '<div class="info-block accent"><div class="info-block-body">' + esc(text) + '</div></div>'
             )
             .join('') +
           '</div>'

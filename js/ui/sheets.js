@@ -175,7 +175,7 @@
       '<div class="info-block">' +
       '<div class="info-block-title">' +
       '<span>' + esc(app.swReady ? (lang === 'ru' ? 'Готово к работе без интернета' : 'Ready for Offline Play') : (lang === 'ru' ? 'Автономный кэш активен' : 'Offline Cache Active')) + '</span>' +
-      '<span class="text-xs text-emerald fw-700">v8</span>' +
+      '<span class="text-xs text-emerald fw-700">v10</span>' +
       '</div>' +
       '<div class="info-block-body">' +
       esc(
@@ -621,7 +621,9 @@
         '<div class="sheet-section">' +
         '<div class="sheet-section-title">' + esc(lang === 'ru' ? 'События раунда' : 'Round Events') + '</div>' +
         banners
-          .map((b) => '<div class="info-block accent"><div class="info-block-body">' + esc(b) + '</div></div>')
+          .map((b) => M.state.formatEventBanner(b))
+          .filter(Boolean)
+          .map((text) => '<div class="info-block accent"><div class="info-block-body">' + esc(text) + '</div></div>')
           .join('') +
         '</div>';
     }
@@ -720,21 +722,21 @@
           '<div class="info-block-title">' + M.roomTraits.getRoomTraitGlyph(trait) + ' ' + esc(M.roomTraits.getRoomTraitLabel(trait, lang)) + '</div>' +
           '<div class="info-block-body">' +
           esc(
-            trait === 'archive'
+            trait === 'quiet'
               ? lang === 'ru'
                 ? 'Если это цель раунда — Медиум получает +1 бесплатную замену.'
                 : 'When targeted, Medium gets +1 free swap.'
-              : trait === 'sanctuary'
+              : trait === 'echo'
               ? lang === 'ru'
-                ? 'Успешное запечатывание даёт Медиуму +1 замену на следующий раунд.'
-                : 'Sealing grants Medium +1 swap next round.'
-              : trait === 'mirror'
+                ? 'Если это цель раунда — Призрак получает +2 бесплатные замены.'
+                : 'When targeted, Ghost gets +2 free swaps.'
+              : trait === 'archive'
               ? lang === 'ru'
-                ? 'Потеря этой комнаты даёт Призраку +1 замену в следующем раунде.'
-                : 'Losing grants Ghost +1 swap next round.'
+                ? 'Успешное запечатывание даёт Медиуму +2 замены в следующем раунде.'
+                : 'Sealing grants Medium +2 swaps next round.'
               : lang === 'ru'
-              ? 'Сложный лабиринт — в раунде можно использовать не более 3 подсказок.'
-              : 'Labyrinth caps Medium clues at 3 for that round.'
+              ? 'Потеря этой комнаты вызывает обрушение опоры (заменяются по 2 случайные карты).'
+              : 'Losing this room triggers a pillar collapse (2 random clues replaced).'
           ) +
           '</div>' +
           '</div>'
@@ -744,21 +746,21 @@
           '<div class="info-block-title">' + esc((lang === 'ru' ? 'Категория: ' : 'Category: ') + M.roomTraits.getArtifactCatLabel(cat, lang)) + '</div>' +
           '<div class="info-block-body">' +
           esc(
-            cat === 'weapon'
+            cat === 'occult'
               ? lang === 'ru'
-                ? 'Запечатывание: +1 замена Медиуму. Потеря: +1 замена Призраку.'
-                : 'Seal: +1 Medium swap. Loss: +1 Ghost swap.'
-              : cat === 'relic'
+                ? 'Запечатывание: +3 замены Медиуму. Потеря: +2 замены Призраку.'
+                : 'Seal: +3 Medium swaps. Loss: +2 Ghost swaps.'
+              : cat === 'archive'
               ? lang === 'ru'
-                ? 'Запечатывание: +1 карта в руку Медиума.'
-                : 'Seal: +1 clue card to Medium hand.'
-              : cat === 'knowledge'
+                ? 'Запечатывание: +1 карта и +1 замена Медиуму. Потеря: +1 карта Призраку.'
+                : 'Seal: +1 clue & +1 swap for Medium. Loss: +1 clue for Ghost.'
+              : cat === 'tool'
               ? lang === 'ru'
-                ? 'Запечатывание: Тайник колоды (выбор 1 из 3 верхних карт).'
-                : 'Seal: Deck Cache (peek 3, swap 1).'
+                ? 'Запечатывание: Тайник колоды (1 из 3 верхних карт). Потеря: +3 замены Призраку.'
+                : 'Seal: Deck Cache (peek 3, swap 1). Loss: +3 Ghost swaps.'
               : lang === 'ru'
-              ? 'Запечатывание: +1 карта Медиуму. Потеря: +1 карта Призраку.'
-              : 'Seal: +1 Medium card. Loss: +1 Ghost card.'
+              ? 'Если цель раунда: +1 замена Призраку. Запечатывание: +2 замены Медиуму.'
+              : 'When targeted: +1 Ghost swap. Seal: +2 Medium swaps.'
           ) +
           '</div>' +
           '</div>'
